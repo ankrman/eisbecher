@@ -6,8 +6,8 @@ name: Update MobaXterm
 on:
   workflow_dispatch:
   schedule:
-    # run every 4 hours, offset from the Excavator run at minute 20
-    - cron: '40 */4 * * *'
+    # run once a day at minute 40 (UTC)
+    - cron: '40 6 * * *'
 
 permissions:
   contents: write
