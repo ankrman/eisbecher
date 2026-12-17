@@ -1,0 +1,29 @@
+{
+  "version": "1.1.0",
+  "description": "KeePass plugin: Shows QR codes for entry fields.",
+  "homepage": "https://github.com/JanisEst/KeePassQRCodeView",
+  "license": "MIT",
+  "depends": "extras/keepass",
+  "url": "https://github.com/JanisEst/KeePassQRCodeView/releases/download/v1.1.0/KeePassQRCodeView.plgx",
+  "hash": "5589badfb30281e3bbe6a0046c95f0d6fd2efe6c2a4d0e117d78985bca12b651",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": {
+    "url": "https://api.github.com/repos/JanisEst/KeePassQRCodeView/releases/latest",
+    "regex": "/releases/download/(?<tag>v?(?<version>[\\d.]+))/(?<file>[^/\"]+\\.plgx)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/JanisEst/KeePassQRCodeView/releases/download/$matchTag/$matchFile"
+  }
+}

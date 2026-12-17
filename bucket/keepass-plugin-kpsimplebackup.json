@@ -1,0 +1,29 @@
+{
+  "version": "1.4.0",
+  "description": "KeePass plugin: Automatic database backups to one or more locations.",
+  "homepage": "https://github.com/marvinweber/KPSimpleBackup",
+  "license": "GPL-3.0-only",
+  "depends": "extras/keepass",
+  "url": "https://github.com/marvinweber/KPSimpleBackup/releases/download/v1.4.0/KPSimpleBackup-v1.4.0.zip",
+  "hash": "7091cefbaf1e06d5231af748187b060498ff2b6bc9ba39d806ad31e611d52fb4",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": {
+    "url": "https://api.github.com/repos/marvinweber/KPSimpleBackup/releases/latest",
+    "regex": "/releases/download/(?<tag>v?(?<version>[\\d.]+))/(?<file>[^/\"]+\\.zip)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/marvinweber/KPSimpleBackup/releases/download/$matchTag/$matchFile"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "version": "1.8.1",
+  "description": "KeePass theme: Fluent Pass, Windows 11 Fluent Design (Mica/Acrylic) UI shell for KeePass 2.x.",
+  "homepage": "https://github.com/YoungSx/fluentpass",
+  "license": "MIT",
+  "depends": "extras/keepass",
+  "url": "https://github.com/YoungSx/fluentpass/releases/download/v1.8.1/FluentPass.dll",
+  "hash": "16715c99d7f72d2a79bf34d304d3ac7369919cec3647d1d61b500aa293bdd429",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.dll | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.dll | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": "github",
+  "autoupdate": {
+    "url": "https://github.com/YoungSx/fluentpass/releases/download/v$version/FluentPass.dll"
+  }
+}

@@ -1,0 +1,35 @@
+{
+    "version": "26.7",
+    "description": "Enhanced terminal for Windows with X11 server, tabbed SSH client, network tools and more (Home Edition, portable).",
+    "homepage": "https://mobaxterm.mobatek.net/",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://mobaxterm.mobatek.net/license.html"
+    },
+    "url": "https://download.mobatek.net/2672026112783353/MobaXterm_Portable_v26.7.zip",
+    "hash": "cbce2c663fc30fe3df9b5de3a40cd731f7c8c22c05a918f74f2a6347812faffe",
+    "pre_install": [
+        "Get-ChildItem \"$dir\\MobaXterm_Personal_*.exe\" | Select-Object -First 1 | Rename-Item -NewName 'MobaXterm.exe'",
+        "if (-not (Test-Path \"$persist_dir\\MobaXterm.ini\")) { New-Item \"$dir\\MobaXterm.ini\" -ItemType File -Force | Out-Null }"
+    ],
+    "bin": [
+        [
+            "MobaXterm.exe",
+            "mobaxterm"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "MobaXterm.exe",
+            "MobaXterm"
+        ]
+    ],
+    "persist": "MobaXterm.ini",
+    "checkver": {
+        "url": "https://mobaxterm.mobatek.net/download-home-edition.html",
+        "regex": "(?<url>https://download\\.mobatek\\.net/[^\"']+/MobaXterm_Portable_v(?<version>[\\d.]+)\\.zip)"
+    },
+    "autoupdate": {
+        "url": "$matchUrl"
+    }
+}

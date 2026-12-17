@@ -1,0 +1,29 @@
+{
+  "version": "3.10",
+  "description": "KeePass plugin: Quick Unlock and enhanced locking.",
+  "homepage": "https://github.com/Rookiestyle/LockAssist",
+  "license": "GPL-3.0-only",
+  "depends": "extras/keepass",
+  "url": "https://github.com/Rookiestyle/LockAssist/releases/download/v3.10/LockAssist.plgx",
+  "hash": "90d2173bb00be070325d2f2dd96a9af90fb40f562cefc4af1ad5ac25d1640690",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": {
+    "url": "https://api.github.com/repos/Rookiestyle/LockAssist/releases/latest",
+    "regex": "/releases/download/(?<tag>v?(?<version>[\\d.]+))/(?<file>[^/\"]+\\.plgx)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/Rookiestyle/LockAssist/releases/download/$matchTag/$matchFile"
+  }
+}

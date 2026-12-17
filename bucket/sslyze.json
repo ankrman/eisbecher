@@ -1,0 +1,31 @@
+{
+    "version": "7.0.1",
+    "description": "Fast and powerful SSL/TLS scanner.",
+    "homepage": "https://github.com/nabla-c0d3/sslyze",
+    "license": "AGPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nabla-c0d3/sslyze/releases/download/7.0.1/sslyze-7.0.1-exe.zip",
+            "hash": "c17979dc713f2825d81c1bc5e4c195b8a874d6375f999449c131c3c33eaf4a64"
+        }
+    },
+    "pre_install": [
+        "$inner = Get-ChildItem -LiteralPath $dir -Directory -Force | Where-Object { Test-Path (Join-Path $_.FullName 'sslyze.exe') } | Select-Object -First 1",
+        "if ($inner) {",
+        "    Get-ChildItem -LiteralPath $inner.FullName -Force | Move-Item -Destination $dir -Force",
+        "    Remove-Item -LiteralPath $inner.FullName -Recurse -Force",
+        "}",
+        "if (-not (Test-Path -LiteralPath \"$dir\\sslyze.exe\")) { throw 'sslyze.exe was not found in the extracted release archive.' }"
+    ],
+    "bin": "sslyze.exe",
+    "checkver": {
+        "github": "https://github.com/nabla-c0d3/sslyze"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nabla-c0d3/sslyze/releases/download/$version/sslyze-$version-exe.zip"
+            }
+        }
+    }
+}

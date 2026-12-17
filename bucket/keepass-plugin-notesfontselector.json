@@ -1,0 +1,29 @@
+{
+  "version": "1.1",
+  "description": "KeePass plugin: Select the font used for entry notes.",
+  "homepage": "https://github.com/Rookiestyle/NotesFontSelector",
+  "license": "GPL-3.0-only",
+  "depends": "extras/keepass",
+  "url": "https://github.com/Rookiestyle/NotesFontSelector/releases/download/v1.1/NotesFontSelector.plgx",
+  "hash": "86fd736c85ac90d8cb345f4ba93948c400e60233cd34a7c01f6b16cf8a5e0c4d",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": {
+    "url": "https://api.github.com/repos/Rookiestyle/NotesFontSelector/releases/latest",
+    "regex": "/releases/download/(?<tag>v?(?<version>[\\d.]+))/(?<file>[^/\"]+\\.plgx)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/Rookiestyle/NotesFontSelector/releases/download/$matchTag/$matchFile"
+  }
+}

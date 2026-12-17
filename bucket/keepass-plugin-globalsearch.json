@@ -1,0 +1,29 @@
+{
+  "version": "1.4",
+  "description": "KeePass plugin: Search in all open databases at once.",
+  "homepage": "https://github.com/Rookiestyle/GlobalSearch",
+  "license": "GPL-3.0-only",
+  "depends": "extras/keepass",
+  "url": "https://github.com/Rookiestyle/GlobalSearch/releases/download/v1.4/GlobalSearch.plgx",
+  "hash": "87c29c85bbfb025607dc1973bff30084cc69a4aaea060d801cf05512bc4f7a0c",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": {
+    "url": "https://api.github.com/repos/Rookiestyle/GlobalSearch/releases/latest",
+    "regex": "/releases/download/(?<tag>v?(?<version>[\\d.]+))/(?<file>[^/\"]+\\.plgx)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/Rookiestyle/GlobalSearch/releases/download/$matchTag/$matchFile"
+  }
+}

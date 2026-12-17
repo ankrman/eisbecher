@@ -1,0 +1,26 @@
+{
+    "version": "1.66",
+    "description": "KeePass theme: Fluent Theme, Windows 11 Fluent Design (light/dark, accent color, entry cards, TOTP display) for KeePass 2.x.",
+    "homepage": "https://github.com/WestMc002/KeePass-Fluent-Theme",
+    "license": "GPL-3.0-or-later",
+    "depends": "extras/keepass",
+    "url": "https://github.com/WestMc002/KeePass-Fluent-Theme/releases/download/v1.66/FluentTheme.dll",
+    "hash": "d4b8fad8f26333537393038bd4d8a48da4f2b79026254f1dbc524a98e43554e8",
+    "installer": {
+        "script": [
+            "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+            "ensure $plugins | Out-Null",
+            "Get-ChildItem $dir -Recurse -Filter *.dll | Copy-Item -Destination $plugins -Force"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+            "Get-ChildItem $dir -Recurse -Filter *.dll | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+        ]
+    },
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/WestMc002/KeePass-Fluent-Theme/releases/download/v$version/FluentTheme.dll"
+    }
+}

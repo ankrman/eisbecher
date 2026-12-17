@@ -1,0 +1,29 @@
+{
+  "version": "4.4.2",
+  "description": "KeePass plugin: Update check before opening a database.",
+  "homepage": "https://github.com/Rookiestyle/EarlyUpdateCheck",
+  "license": "GPL-3.0-only",
+  "depends": "extras/keepass",
+  "url": "https://github.com/Rookiestyle/EarlyUpdateCheck/releases/download/v4.4.2/EarlyUpdateCheck.plgx",
+  "hash": "4ca38d285ca31e3fb265efadddf63553f57854d8e48144bd9989de23e5517988",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": {
+    "url": "https://api.github.com/repos/Rookiestyle/EarlyUpdateCheck/releases/latest",
+    "regex": "/releases/download/(?<tag>v?(?<version>[\\d.]+))/(?<file>[^/\"]+\\.plgx)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/Rookiestyle/EarlyUpdateCheck/releases/download/$matchTag/$matchFile"
+  }
+}

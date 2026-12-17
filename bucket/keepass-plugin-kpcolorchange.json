@@ -1,0 +1,29 @@
+{
+  "version": "2.3.3",
+  "description": "KeePass plugin: Highlights expired and soon-to-expire entries.",
+  "homepage": "https://github.com/Rookiestyle/KPColorChange",
+  "license": "GPL-3.0-only",
+  "depends": "extras/keepass",
+  "url": "https://github.com/Rookiestyle/KPColorChange/releases/download/v2.3.3/KPColorChange.plgx",
+  "hash": "c558527eb3de7a85feed9fc0a4cda9d2e84196d0cbae490b0a16de1058c9f9ef",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": {
+    "url": "https://api.github.com/repos/Rookiestyle/KPColorChange/releases/latest",
+    "regex": "/releases/download/(?<tag>v?(?<version>[\\d.]+))/(?<file>[^/\"]+\\.plgx)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/Rookiestyle/KPColorChange/releases/download/$matchTag/$matchFile"
+  }
+}

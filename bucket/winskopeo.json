@@ -1,0 +1,13 @@
+{
+    "version": "1.25.2",
+    "description": "Windows builds of Skopeo (container image operations, no signing/gpg support)",
+    "homepage": "https://github.com/passcod/winskopeo",
+    "license": "Apache-2.0",
+    "url": "https://github.com/passcod/winskopeo/releases/download/v1.25.2/skopeo.exe",
+    "hash": "c6f22b0415a206c65c3cc941dcfb750989264ab5cd74ca7207475804ef133168",
+    "bin": "skopeo.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/passcod/winskopeo/releases/download/v$version/skopeo.exe"
+    }
+}

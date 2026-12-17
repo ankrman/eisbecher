@@ -1,0 +1,29 @@
+{
+  "version": "0.9.1",
+  "description": "KeePass plugin: Sets KeePass process priority during open/save/idle.",
+  "homepage": "https://github.com/jalorodri/KeeSetPriority",
+  "license": "GPL-3.0-only",
+  "depends": "extras/keepass",
+  "url": "https://github.com/jalorodri/KeeSetPriority/releases/download/v0.9.1/KeeSetPriority.plgx",
+  "hash": "55a47601bcf4d249e363812f3de3e3b1e0d1ce4b981157cd61dd95e05fb46811",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": {
+    "url": "https://api.github.com/repos/jalorodri/KeeSetPriority/releases/latest",
+    "regex": "/releases/download/(?<tag>v?(?<version>[\\d.]+))/(?<file>[^/\"]+\\.plgx)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/jalorodri/KeeSetPriority/releases/download/$matchTag/$matchFile"
+  }
+}

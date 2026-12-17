@@ -1,0 +1,29 @@
+{
+  "version": "1.14.2",
+  "description": "KeePass plugin: Calculates password expiry dates.",
+  "homepage": "https://github.com/Rookiestyle/PEDCalc",
+  "license": "GPL-3.0-only",
+  "depends": "extras/keepass",
+  "url": "https://github.com/Rookiestyle/PEDCalc/releases/download/v1.14.2/PEDCalc.plgx",
+  "hash": "f96cae661055cda64dee91e45006e1d25258425b93b5fcd72e85ce43b0218ce0",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": {
+    "url": "https://api.github.com/repos/Rookiestyle/PEDCalc/releases/latest",
+    "regex": "/releases/download/(?<tag>v?(?<version>[\\d.]+))/(?<file>[^/\"]+\\.plgx)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/Rookiestyle/PEDCalc/releases/download/$matchTag/$matchFile"
+  }
+}

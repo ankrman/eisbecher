@@ -1,0 +1,66 @@
+{
+    "version": "2027.1.7.0",
+    "description": "Devolutions Remote Desktop Manager Portable - Current channel",
+    "homepage": "https://devolutions.net/remote-desktop-manager/",
+    "license": "Proprietary",
+    "architecture": {
+        "64bit": {
+            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-x64.2027.1.7.0.7z",
+            "hash": "0c873472399e3018fe03abb2c57eea0bdd74cc8ac48565ea42d4f1c1aacdfe2f"
+        }
+    },
+    "bin": [
+        [
+            "RemoteDesktopManager.exe",
+            "rdm"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "RemoteDesktopManager.exe",
+            "Devolutions Remote Desktop Manager"
+        ]
+    ],
+    "persist": [
+        "00000000-0000-0000-0000-00000DC11114",
+        "AI",
+        "B72526D3-B75B-48A6-B840-7A485823ED17",
+        "C6D58AF3-3E36-40F9-B0F2-E044671CB033",
+        "E03FCB8A-FABB-415C-AAE5-A64ED2DA7B77",
+        "E7698B4F-7394-40B0-9248-67C840A67CBD",
+        "EFF7C004-FCBF-4B36-A9F8-D4D531E0BF8C",
+        "F0F5E778-109F-4B3F-98AE-36BCA4636011",
+        "Images",
+        "Templates",
+        "Workspaces",
+        "ChatState-Global.enc",
+        "known_host",
+        "RemoteDesktopManager.ana",
+        "RemoteDesktopManager.bak",
+        "RemoteDesktopManager.cfg",
+        "RemoteDesktopManager.enb",
+        "RemoteDesktopManager.enc",
+        "RemoteDesktopManager.exb",
+        "RemoteDesktopManager.ext",
+        "RemoteDesktopManager.qtb",
+        "RemoteDesktopManager.stb",
+        "RemoteDesktopManager.stv",
+        "RemoteDesktopManagerLayout.lyt",
+        "RemoteDesktopManagerLayout20262.lyt"
+    ],
+    "checkver": {
+        "url": "https://devolutions.net/productinfo.htm",
+        "regex": "RDM7zX64\\.Version=([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-x64.$version.7z",
+                "hash": {
+                    "url": "https://devolutions.net/productinfo.htm",
+                    "regex": "RDM7zX64\\.hash=([A-Fa-f0-9]{64})"
+                }
+            }
+        }
+    }
+}

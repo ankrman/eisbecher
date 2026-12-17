@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0.0",
+  "description": "KeePass plugin: Use icons from .exe/.dll/.ico files as entry or group icons.",
+  "homepage": "https://github.com/Eveldee/KeePass-ExeIconPicker",
+  "license": "MIT",
+  "depends": "extras/keepass",
+  "url": "https://github.com/Eveldee/KeePass-ExeIconPicker/releases/download/v1.2.0.0/ExeIconPicker.plgx",
+  "hash": "1c0d7980cc5baf04fbf520e7e3265064da3b1ed228ab9f2848279420dfc48f60",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": {
+    "url": "https://api.github.com/repos/Eveldee/KeePass-ExeIconPicker/releases/latest",
+    "regex": "/releases/download/(?<tag>v?(?<version>[\\d.]+))/(?<file>[^/\"]+\\.plgx)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/Eveldee/KeePass-ExeIconPicker/releases/download/$matchTag/$matchFile"
+  }
+}

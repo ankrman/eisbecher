@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "description": "KeePass plugin: Remembers who has modified an entry.",
+  "homepage": "https://keepass.info/plugins.html#keemodifiedby",
+  "license": "GPL-2.0-or-later",
+  "depends": "extras/keepass",
+  "url": "https://keepass.info/extensions/v2/keemodifiedby/KeeModifiedBy-1.0.zip",
+  "hash": "8082ae8befa2b81aab66c1bc65d74943da747c2e31f866597aab6c200abb2fea",
+  "installer": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "ensure $plugins | Out-Null",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | Copy-Item -Destination $plugins -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+      "Get-ChildItem $dir -Recurse -Filter *.plgx | ForEach-Object { Remove-Item (Join-Path $plugins $_.Name) -Force -ErrorAction SilentlyContinue }"
+    ]
+  },
+  "checkver": {
+    "url": "https://keepass.info/plugins.html",
+    "regex": "KeeModifiedBy-([\\d.]+)\\.zip"
+  },
+  "autoupdate": {
+    "url": "https://keepass.info/extensions/v2/keemodifiedby/KeeModifiedBy-$version.zip"
+  }
+}
