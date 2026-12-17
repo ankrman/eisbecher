@@ -28,8 +28,5 @@
     "checkver": {
         "url": "https://mobaxterm.mobatek.net/download-home-edition.html",
         "regex": "(?<url>https://download\\.mobatek\\.net/[^\"']+/MobaXterm_Portable_v(?<version>[\\d.]+)\\.zip)"
-    },
-    "autoupdate": {
-        "url": "$matchUrl"
     }
 }
