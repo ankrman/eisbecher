@@ -1,16 +1,16 @@
 {
-    "version": "2026.3.20.0",
-    "description": "Devolutions Remote Desktop Manager Portable - Extended Maintenance channel",
+    "version": "2026.2.25.0",
+    "description": "Devolutions Remote Desktop Manager Portable - release before the Extended Maintenance line (pinned).",
     "homepage": "https://devolutions.net/remote-desktop-manager/",
     "license": "Proprietary",
     "notes": [
-        "Tracks the official Devolutions Extended Maintenance (LTS) channel.",
-        "Moves to the next release line (and its DB upgrade) only when Devolutions switches the EM channel."
+        "Pinned on purpose: no checkver and no autoupdate, so this manifest never moves to a newer release.",
+        "To change the version, update url and hash by hand after checking the new release."
     ],
     "architecture": {
         "64bit": {
-            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-x64.2026.3.20.0.7z",
-            "hash": "dccee25e91017bb4bf0ca9a8c45546699f2541006178794b9f9a60debafe693f"
+            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.Bin.2026.2.25.0.zip",
+            "hash": "a6ecd218599df39c8ec3c79fa7eb5fa46326f1653237aacdb191a7260a59ae79"
         }
     },
     "bin": [
@@ -51,20 +51,5 @@
         "RemoteDesktopManager.stv",
         "RemoteDesktopManagerLayout.lyt",
         "RemoteDesktopManagerLayout20262.lyt"
-    ],
-    "checkver": {
-        "url": "https://devolutions.net/productinfo.htm",
-        "regex": "RDM7zX64Lts\\.Version=([\\d.]+)"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-x64.$version.7z",
-                "hash": {
-                    "url": "https://devolutions.net/productinfo.htm",
-                    "regex": "RDM7zX64Lts\\.hash=([A-Fa-f0-9]{64})"
-                }
-            }
-        }
-    }
+    ]
 }
