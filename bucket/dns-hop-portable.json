@@ -1,0 +1,19 @@
+{
+    "version": "2.4.10",
+    "description": "Cross-platform DNS benchmarking, diagnostics and one-click switching (portable edition).",
+    "homepage": "https://center2055.github.io/DNS-Hop/",
+    "license": "GPL-3.0",
+    "url": "https://github.com/center2055/DNS-Hop/releases/download/v2.4.10/DNS-Hop-Portable-v2.4.10.zip",
+    "hash": "9e363c09977c0d06ea65d9b54b440d1f242323626caf0948c88bb1e208239bf5",
+    "bin": "DNSHop.App.exe",
+    "shortcuts": [
+        [
+            "DNSHop.App.exe",
+            "DNS Hop"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/center2055/DNS-Hop/releases/download/v$version/DNS-Hop-Portable-v$version.zip"
+    }
+}
