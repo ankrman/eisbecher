@@ -15,6 +15,16 @@ scoop install eisbecher/<manifestname>
 
 Available manifests are in the [bucket](https://github.com/ankrman/eisbecher/tree/master/bucket) folder.
 
+## Manifest notes
+
+Some manifests need a short note beyond the app name. New notes go in the table below as new rows.
+
+| Manifest | Note |
+|----------|------|
+| `remote-desktop-manager` | Current release (rdm). Updated automatically by the Excavator workflow. |
+| `remote-desktop-manager-em` | Extended Maintenance release (rdm-em). Follows the Devolutions LTS channel and is updated automatically. |
+| `remote-desktop-manager-eem` | Version prior to Extended Maintenance (rdm-eem), currently 2026.2.25.0. Pinned on purpose, so it is not updated automatically. |
+
 ## How do I contribute new manifests?
 
 1. Create a new manifest by copying an existing file from `bucket/` to
