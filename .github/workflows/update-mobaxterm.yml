@@ -1,0 +1,45 @@
+name: Update MobaXterm
+
+# MobaXterm's download URL contains a random path segment, so the manifest has no
+# autoupdate block. This workflow runs the updater script and commits the result.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # run every 4 hours, offset from the Excavator run at minute 20
+    - cron: '40 */4 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-mobaxterm
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update MobaXterm Portable
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run updater
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/Update-MobaXterm.ps1
+
+      - name: Commit and push if the manifest changed
+        shell: pwsh
+        run: |
+          git diff --quiet -- bucket/mobaxterm-portable.json
+          if ($LASTEXITCODE -eq 0) {
+            Write-Output 'No changes to commit.'
+            exit 0
+          }
+          $version = (Get-Content -LiteralPath bucket/mobaxterm-portable.json -Raw | ConvertFrom-Json).version
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- bucket/mobaxterm-portable.json
+          git commit -m "mobaxterm-portable: update to $version"
+          git pull --rebase origin master
+          git push origin HEAD:master
