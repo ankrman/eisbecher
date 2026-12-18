@@ -1,42 +1,40 @@
 {
-  "version": "3.49",
-  "description": "Kostenloses SIP-Softphone (VoIP) fuer Windows, portable Version",
-  "homepage": "https://lite.phoner.de/",
-  "license": {
-    "identifier": "Freeware",
-    "url": "https://lite.phoner.de/"
-  },
-  "architecture": {
-    "64bit": {
-      "url": "https://www.phoner.de/PhonerLite64.zip",
-      "hash": "567cb11ca4958f185f85fa232ce5a2cc4b75ebcf129c0781cd1fbaf929524d8a"
-    }
-  },
-  "pre_install": [
-    "$dir = $persist_dir; New-Item -ItemType Directory -Force -Path $dir | Out-Null; foreach ($f in 'sipper.ini', 'PhonerLite.ini', 'provider.ini', 'settings.ini') { $p = Join-Path $dir $f; if (-not (Test-Path $p -PathType Leaf)) { New-Item -ItemType File -Path $p | Out-Null } }"
-  ],
-  "bin": "PhonerLite.exe",
-  "shortcuts": [
-    [
-      "PhonerLite.exe",
-      "PhonerLite"
-    ]
-  ],
-  "persist": [
-    "sipper.ini",
-    "PhonerLite.ini",
-    "provider.ini",
-    "settings.ini"
-  ],
-  "checkver": {
-    "url": "http://phonerlite.de/download_en.htm",
-    "regex": "Version\\s+(\\d+\\.\\d+)"
-  },
-  "autoupdate": {
+    "version": "3.50",
+    "description": "Kostenloses SIP-Softphone (VoIP) fuer Windows, portable Version",
+    "homepage": "https://lite.phoner.de/",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://lite.phoner.de/"
+    },
     "architecture": {
-      "64bit": {
-        "url": "https://www.phoner.de/PhonerLite64.zip"
-      }
+        "64bit": {
+            "url": "https://www.phoner.de/PhonerLite64.zip",
+            "hash": "dd18c7889d49ca4837b43efef29d74fc2f01c3bbbccf6bbb4d71b4ab6c0e9698"
+        }
+    },
+    "pre_install": "$dir = $persist_dir; New-Item -ItemType Directory -Force -Path $dir | Out-Null; foreach ($f in 'sipper.ini', 'PhonerLite.ini', 'provider.ini', 'settings.ini') { $p = Join-Path $dir $f; if (-not (Test-Path $p -PathType Leaf)) { New-Item -ItemType File -Path $p | Out-Null } }",
+    "bin": "PhonerLite.exe",
+    "shortcuts": [
+        [
+            "PhonerLite.exe",
+            "PhonerLite"
+        ]
+    ],
+    "persist": [
+        "sipper.ini",
+        "PhonerLite.ini",
+        "provider.ini",
+        "settings.ini"
+    ],
+    "checkver": {
+        "url": "http://phonerlite.de/download_en.htm",
+        "regex": "Version\\s+(\\d+\\.\\d+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://www.phoner.de/PhonerLite64.zip"
+            }
+        }
     }
-  }
 }
