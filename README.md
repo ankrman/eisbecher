@@ -1,6 +1,6 @@
 # eisbecher
 
-[![Tests](https://github.com/ankrman/eisbecher/actions/workflows/ci.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/ci.yml) [![Excavator](https://github.com/ankrman/eisbecher/actions/workflows/excavator.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/excavator.yml)
+[![Tests](https://github.com/ankrman/eisbecher/actions/workflows/ci.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/ci.yml) [![Excavator](https://github.com/ankrman/eisbecher/actions/workflows/excavator.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/excavator.yml) [![Update MobaXterm](https://github.com/ankrman/eisbecher/actions/workflows/update-mobaxterm.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/update-mobaxterm.yml)
 
 Scoop bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
 
@@ -38,3 +38,4 @@ To add a custom check:
 1. Add a script under `scripts/` that updates the manifest.
 2. Add a workflow under `.github/workflows/` that runs the script and commits changes.
 3. Add a row to the table above.
+4. Add a badge for the workflow to the badge line at the top of this README.
