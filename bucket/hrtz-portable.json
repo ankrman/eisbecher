@@ -1,0 +1,19 @@
+{
+    "version": "0.7.0",
+    "description": "A free, open-source app for gaming mice on Windows (portable single exe).",
+    "homepage": "https://github.com/azaek/hrtz",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/azaek/hrtz/releases/download/v0.7.0/hrtz-portable.exe",
+    "hash": "d5402ae517de85cd3fbde9c729e26b8728f007c29216b6932e8898a1e02aab42",
+    "bin": "hrtz-portable.exe",
+    "shortcuts": [
+        [
+            "hrtz-portable.exe",
+            "hrtz"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/azaek/hrtz/releases/download/v$version/hrtz-portable.exe"
+    }
+}
