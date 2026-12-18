@@ -1,12 +1,15 @@
 # eisbecher
 
+Scoop bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
+
+#### General checks
+
 [![Tests](https://github.com/ankrman/eisbecher/actions/workflows/ci.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/ci.yml) [![Excavator](https://github.com/ankrman/eisbecher/actions/workflows/excavator.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/excavator.yml) [![CodeQL](https://github.com/ankrman/eisbecher/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/github-code-scanning/codeql)
 
-### Custom checks
+#### Custom checks
 
 [![Update MobaXterm](https://github.com/ankrman/eisbecher/actions/workflows/update-mobaxterm.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/update-mobaxterm.yml)
 
-Scoop bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
 
 ## How do I install these manifests?
 
