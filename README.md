@@ -1,6 +1,6 @@
 # eisbecher
 
-[![Tests](https://github.com/ankrman/eisbecher/actions/workflows/ci.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/ci.yml) [![Excavator](https://github.com/ankrman/eisbecher/actions/workflows/excavator.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/excavator.yml)
+[![Tests](https://github.com/ankrman/eisbecher/actions/workflows/ci.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/ci.yml) [![Excavator](https://github.com/ankrman/eisbecher/actions/workflows/excavator.yml/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/excavator.yml) [![CodeQL](https://github.com/ankrman/eisbecher/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/ankrman/eisbecher/actions/workflows/github-code-scanning/codeql)
 
 ### Custom checks
 
