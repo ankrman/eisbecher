@@ -24,3 +24,17 @@ Some manifests need a short note beyond the app name. New notes go in the table 
 | `remote-desktop-manager` | Current release (rdm). Updated automatically by the Excavator workflow. |
 | `remote-desktop-manager-em` | Extended Maintenance release (rdm-em). Follows the Devolutions LTS channel and is updated automatically. |
 | `remote-desktop-manager-eem` | Version prior to Extended Maintenance (rdm-eem), currently 2026.2.25.0. Pinned on purpose, so it is not updated automatically. |
+
+## Custom checks
+
+Some manifests cannot be updated by the Excavator workflow, for example when the download URL changes in a way Scoop cannot derive from the version. These manifests have a dedicated workflow and script. New custom checks go in the table below as new rows.
+
+| Manifest | Workflow | Script | Schedule | Note |
+|----------|----------|--------|----------|------|
+| `mobaxterm-portable` | `.github/workflows/update-mobaxterm.yml` | `scripts/Update-MobaXterm.ps1` | Daily at 06:40 UTC | Reads the download page, updates version, url and hash, commits to `master` when the version changes. The manifest has no `autoupdate` block on purpose. |
+
+To add a custom check:
+
+1. Add a script under `scripts/` that updates the manifest.
+2. Add a workflow under `.github/workflows/` that runs the script and commits changes.
+3. Add a row to the table above.
