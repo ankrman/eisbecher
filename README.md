@@ -13,10 +13,15 @@ Scoop bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
 
 ## How do I install these manifests?
 
-Add the bucket and install a manifest:
+Add the bucket...
 
 ```pwsh
 scoop bucket add eisbecher https://github.com/ankrman/eisbecher
+```
+
+ ...and install a manifest:
+
+```pwsh
 scoop install eisbecher/<manifestname>
 ```
 
