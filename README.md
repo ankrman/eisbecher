@@ -24,16 +24,3 @@ Some manifests need a short note beyond the app name. New notes go in the table 
 | `remote-desktop-manager` | Current release (rdm). Updated automatically by the Excavator workflow. |
 | `remote-desktop-manager-em` | Extended Maintenance release (rdm-em). Follows the Devolutions LTS channel and is updated automatically. |
 | `remote-desktop-manager-eem` | Version prior to Extended Maintenance (rdm-eem), currently 2026.2.25.0. Pinned on purpose, so it is not updated automatically. |
-
-## How do I contribute new manifests?
-
-1. Create a new manifest by copying an existing file from `bucket/` to
-   `bucket/<app-name>.json` and adapting it.
-2. Check the manifest with the scripts in `bin/` (for example `checkhashes.ps1`
-   and `checkurls.ps1`).
-3. Commit and push the change.
-
-To make a new manifest contribution, please read the [Contributing
-Guide](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md)
-and [App Manifests](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
-wiki page.
