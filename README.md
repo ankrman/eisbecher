@@ -19,7 +19,7 @@ Add the bucket...
 scoop bucket add eisbecher https://github.com/ankrman/eisbecher
 ```
 
- ...and install a manifest:
+...and install a manifest:
 
 ```pwsh
 scoop install eisbecher/<manifestname>
