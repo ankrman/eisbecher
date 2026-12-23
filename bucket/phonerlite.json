@@ -1,5 +1,5 @@
 {
-    "version": "3.51",
+    "version": "3.52",
     "description": "Kostenloses SIP-Softphone (VoIP) fuer Windows, portable Version",
     "homepage": "https://lite.phoner.de/",
     "license": {
@@ -9,7 +9,7 @@
     "architecture": {
         "64bit": {
             "url": "https://www.phoner.de/PhonerLite64.zip",
-            "hash": "43323c6296212f027abc7ddbd8b1c52d60af48bc42947290da145b5f5e32451d"
+            "hash": "4b040dcfcae82ddc13029a946682561431ae6651de85e17a9a6c91673b176cb1"
         }
     },
     "pre_install": "$dir = $persist_dir; New-Item -ItemType Directory -Force -Path $dir | Out-Null; foreach ($f in 'sipper.ini', 'PhonerLite.ini', 'provider.ini', 'settings.ini') { $p = Join-Path $dir $f; if (-not (Test-Path $p -PathType Leaf)) { New-Item -ItemType File -Path $p | Out-Null } }",
