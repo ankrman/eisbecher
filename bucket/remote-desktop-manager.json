@@ -1,12 +1,12 @@
 {
-    "version": "2027.1.8.0",
+    "version": "2027.1.9.0",
     "description": "Devolutions Remote Desktop Manager Portable - Current channel",
     "homepage": "https://devolutions.net/remote-desktop-manager/",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-x64.2027.1.8.0.7z",
-            "hash": "831bb44f4612e9704135baeacd4bb8cd2371a3e68f8b9a124cfdaf0fd802c78c"
+            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-x64.2027.1.9.0.7z",
+            "hash": "597d1ca2f6300e2b58840ef791802393314ce89631063005805d6d6d8955ac3f"
         }
     },
     "bin": [
