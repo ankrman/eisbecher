@@ -1,0 +1,42 @@
+{
+    "version": "6.01",
+    "description": "Roland BRIDGE CAST App - Steuerungssoftware für BRIDGE CAST / BRIDGE CAST X / BRIDGE CAST ONE",
+    "homepage": "https://www.roland.com/global/support/by_product/bridge_cast/updates_drivers/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.roland.com/global/support/by_product/bridge_cast/updates_drivers/b0c292fe-b5a5-4f65-a929-f5aa533c72bc/"
+    },
+    "notes": [
+        "Mit der Installation akzeptierst du die Roland Software License Agreement (siehe Download-Seite).",
+        "Der Installer öffnet ggf. ein UAC-Fenster und installiert den V2-USB-Treiber."
+    ],
+    "url": "https://static.roland.com/assets/media/zip/bridgecast_app_w601.zip",
+    "hash": "REPLACE_ME_RUN_scoop_checkver_-u",
+    "installer": {
+        "script": [
+            "$installer = Get-ChildItem -Path $dir -Filter 'Roland_BRIDGE_CAST_Installer.exe' -Recurse | Select-Object -First 1",
+            "if (-not $installer) { error 'Roland_BRIDGE_CAST_Installer.exe nicht gefunden'; exit 1 }",
+            "Write-Host 'Starte Roland BRIDGE CAST Installer ...' -ForegroundColor Cyan",
+            "$p = Start-Process -FilePath $installer.FullName -Wait -PassThru",
+            "if ($p.ExitCode -ne 0) { error \"Installer beendete sich mit Exit-Code $($p.ExitCode)\"; exit $p.ExitCode }"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$entry = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like '*BRIDGE CAST*' -and $_.UninstallString } | Select-Object -First 1",
+            "if ($entry) {",
+            "    Write-Host \"Starte Deinstallation: $($entry.DisplayName)\" -ForegroundColor Cyan",
+            "    Start-Process -FilePath 'cmd.exe' -ArgumentList '/c', $entry.UninstallString -Wait",
+            "} else {",
+            "    warn 'Kein Uninstall-Eintrag gefunden. Bitte über Windows-Einstellungen > Apps deinstallieren.'",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://www.roland.com/global/support/by_product/bridge_cast/updates_drivers/",
+        "regex": "BRIDGE CAST App Ver\\.(\\d+\\.\\d+) for Windows"
+    },
+    "autoupdate": {
+        "url": "https://static.roland.com/assets/media/zip/bridgecast_app_w$cleanVersion.zip"
+    }
+}
