@@ -11,7 +11,7 @@
         "Der Installer öffnet ggf. ein UAC-Fenster und installiert den V2-USB-Treiber."
     ],
     "url": "https://static.roland.com/assets/media/zip/bridgecast_app_w601.zip",
-    "hash": "REPLACE_ME_RUN_scoop_checkver_-u",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
     "installer": {
         "script": [
             "$installer = Get-ChildItem -Path $dir -Filter 'Roland_BRIDGE_CAST_Installer.exe' -Recurse | Select-Object -First 1",
