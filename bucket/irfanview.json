@@ -1,0 +1,42 @@
+{
+    "version": "4.76",
+    "description": "A fast, compact and innovative graphic viewer (32-bit, custom manifest)",
+    "homepage": "https://www.irfanview.com",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://www.irfanview.com/eula.htm"
+    },
+    "notes": [
+        "Custom manifest based on extras/irfanview (32-bit, without PlugIns)."
+    ],
+    "url": "https://www.irfanview.info/files/iview476.zip",
+    "hash": "2f37d87dc7f9ce445ac0adc1ec01a1e1348094c904fd68033f60b471519bea85",
+    "bin": [
+        [
+            "i_view32.exe",
+            "irfanview"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "i_view32.exe",
+            "IrfanView"
+        ]
+    ],
+    "pre_install": [
+        "if (-not (Test-Path \"$persist_dir\\i_view32.ini\")) { New-Item \"$dir\\i_view32.ini\" | Out-Null }"
+    ],
+    "persist": [
+        "i_view32.ini",
+        "Languages",
+        "Toolbars"
+    ],
+    "checkver": ">\\s*version\\s+([\\d.-]+)\\s*<",
+    "autoupdate": {
+        "url": "https://www.irfanview.info/files/iview$cleanVersion.zip",
+        "hash": {
+            "url": "https://www.irfanview.com/main_download_engl.htm",
+            "regex": "zip.+-\\s$sha256"
+        }
+    }
+}
