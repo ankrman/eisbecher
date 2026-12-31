@@ -1,11 +1,11 @@
 {
-    "version": "4.5.1",
+    "version": "4.5.2",
     "description": "KeePass plugin: Update check before opening a database.",
     "homepage": "https://github.com/Rookiestyle/EarlyUpdateCheck",
     "license": "GPL-3.0-only",
     "depends": "extras/keepass",
-    "url": "https://github.com/Rookiestyle/EarlyUpdateCheck/releases/download/v4.5.1/EarlyUpdateCheck.plgx",
-    "hash": "f32961620819a6d76a3c915e8557bdf0b7894383fea7878056ec05195cd95b9d",
+    "url": "https://github.com/Rookiestyle/EarlyUpdateCheck/releases/download/v4.5.2/EarlyUpdateCheck.plgx",
+    "hash": "0b51a67629c869781860fedc049e9fda48c4378f26cd930aae6716195b23d3fc",
     "installer": {
         "script": [
             "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
